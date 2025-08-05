@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Idea Randomizer</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+            text-align: center;
+        }
+        #container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+        #project-display {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #selection-confirmation {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e6ffed;
+            border: 1px solid #b7e4c7;
+            border-radius: 5px;
+            color: #2d6a4f;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1>Project Idea Randomizer</h1>
+        <p>Click the button below to get a new project idea. When you find one you like, click "Select This Project".</p>
+        
+        <div id="project-display">Click the button to start!</div>
+
+        <button id="random-btn">Get a New Project Idea</button>
+        <button id="select-btn" style="display:none; background-color: #28a745;">Select This Project</button>
+
+        <div id="selection-confirmation">
+            <h4>You have selected:</h4>
+            <strong id="selected-project-text"></strong>
+            <p><strong>Next Step:</strong> Copy the project title above and paste it into the Canvas submission box to complete this assignment.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- CUSTOMIZE YOUR PROJECT IDEAS HERE ---
+        const projectIdeas = [
+           "Design a spatial meeting hub where avatars can share ideas and write on boards.",
+            "A gamified travel experience where players collect stamps by completing challenges.",
+            "Simulate events like Carnival, Lunar New Year, or Diwali with spatial storytelling.",
+            "Create a VR maze game with clues and mysterious creatures along the path.",
+            "Design a virtual reality escape room with puzzles and challenges.",
+            "Develop a virtual reality tour of famous landmarks around the world.",
+            "Create a sustainable building prototype to demonstrate eco-friendly design principles.",
+            "Design an immersive experience for the walkthrough of your dream house.",
+            "Create a calming forest or beach space with audio therapy cues and breathing exercises.",
+            "Design a virtual exhibit showcasing student-created or AI-generated art.",
+            "Create a Christmas-themed VR game.",
+            "Design a virtual museum tour that highlights local history and culture.",
+            "Develop a virtual reality experience that simulates a day in the life of a historical figure.",
+            "Design an educational board game to teach children about recycling."
+        ];
+        // --- END OF CUSTOMIZATION ---
+
+        const projectDisplay = document.getElementById('project-display');
+        const randomBtn = document.getElementById('random-btn');
+        const selectBtn = document.getElementById('select-btn');
+        const selectionConfirmation = document.getElementById('selection-confirmation');
+        const selectedProjectText = document.getElementById('selected-project-text');
+        
+        let currentProject = "";
+
+        function showNewProject() {
+            const randomIndex = Math.floor(Math.random() * projectIdeas.length);
+            currentProject = projectIdeas[randomIndex];
+            projectDisplay.textContent = currentProject;
+            selectBtn.style.display = 'inline-block'; // Show the select button
+        }
+
+        function selectProject() {
+            // Hide the buttons
+            randomBtn.style.display = 'none';
+            selectBtn.style.display = 'none';
+
+            // Show the confirmation message
+            selectedProjectText.textContent = currentProject;
+            selectionConfirmation.style.display = 'block';
+
+            // Make the chosen project text easily selectable
+            projectDisplay.style.border = '2px solid #28a745';
+            projectDisplay.style.backgroundColor = '#f0fff4';
+        }
+
+        randomBtn.addEventListener('click', showNewProject);
+        selectBtn.addEventListener('click', selectProject);
+
+    </script>
+
+</body>
+</html>
